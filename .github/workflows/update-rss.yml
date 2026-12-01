@@ -29,11 +29,12 @@ jobs:
         run: |
           python scraper.py
           python scraper_cahiers.py
+          python scraper_actualites.py
 
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.xml docs/cahiers.xml
+          git add docs/feed.xml docs/cahiers.xml docs/actualites.xml
           git diff --staged --quiet || git commit -m "Update RSS feed"
           git push
